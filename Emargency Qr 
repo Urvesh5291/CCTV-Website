@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeQR Vehicle — Smart Vehicle Contact & Alert System</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b33;
+      --card-2: #192444;
+      --text: #f3f6ff;
+      --muted: #9fb0d6;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --primary: #3b82f6;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #090d1a 0%, #0f172a 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e, #3b82f6);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #061018;
+      font-size: 16px;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: #0d1326;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #0b1122;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .flex-1 {
+      flex: 1 1 220px;
+    }
+
+    button.btn {
+      border: none;
+      border-radius: 11px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--accent);
+      color: #05130a;
+    }
+
+    .btn-success:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .vehicle-box {
+      margin-top: 16px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      margin-bottom: 10px;
+    }
+
+    .status-inactive {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .quick-btn {
+      background: #0e162c;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .quick-btn:hover, .quick-btn.selected {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .form-group {
+      margin-top: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .toast {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .toast.ok {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #dcfce7;
+    }
+
+    .toast.warn {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fef3c7;
+    }
+
+    .demo-codes {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .demo-codes span {
+      color: #93c5fd;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-right: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .log-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0c1224;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">QR</div>
+        <div>
+          <h1>SafeQR Vehicle Alert</h1>
+          <p>માલિકનો નંબર ખાનગી રાખીને તુરંત સંપર્ક કરો</p>
+        </div>
+      </div>
+
+      <div class="nav-tabs">
+        <button class="tab-btn active" id="tabScan" onclick="switchTab('scan')">સ્કેન / એલર્ટ</button>
+        <button class="tab-btn" id="tabActivate" onclick="switchTab('activate')">QR એક્ટિવેટ</button>
+        <button class="tab-btn" id="tabDemoLog" onclick="switchTab('log')">એલર્ટ લોગ</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: SCAN & CONTACT OWNER -->
+    <section id="sectionScan" class="card">
+      <h2>QR ID નાખીને ગાડીના માલિકને એલર્ટ મોકલો</h2>
+      <p class="muted">જ્યારે કોઈ વ્યક્તિ સ્ટીકર સ્કેન કરે છે ત્યારે URL માંથી <strong>?qr=ID</strong> આપોઆપ લોડ થાય છે. ટેસ્ટ કરવા નીચે કોડ નાખો:</p>
+
+      <div class="row">
+        <input class="flex-1" type="text" id="scanQrInput" placeholder="QR ID દાખલ કરો (જેમ કે X9K2P8)" />
+        <button class="btn btn-primary" onclick="lookupQr()">વિગત જુઓ</button>
+      </div>
+
+      <div class="demo-codes">
+        ટેસ્ટ કોડ:
+        <span onclick="setDemoScan('X9K2P8')">X9K2P8 (Active Car)</span>
+        <span onclick="setDemoScan('NEW101')">NEW101 (Inactive QR)</span>
+      </div>
+
+      <div id="vehicleResult" class="vehicle-box hidden">
+        <div id="qrStatusBadge" class="status-pill">ACTIVE</div>
+        <h3 id="resVehicleNo" style="font-size: 18px; margin-bottom: 4px;">GJ-01-XX-1234</h3>
+        <p class="muted" id="resPrivacyNote">માલિકનો પર્સનલ મોબાઈલ નંબર સુરક્ષા માટે છુપાવવામાં આવ્યો છે.</p>
+
+        <div id="alertControls">
+          <div class="quick-grid">
+            <button type="button" class="quick-btn selected" data-msg="તમારી ગાડી ખોટા પાર્કિંગમાં (Wrong Parking) ઊભી છે." onclick="selectQuick(this)">
+              🚗 Wrong Parking
+            </button>
+            <button type="button" class="quick-btn" data-msg="તમારી ગાડીની લાઈટ અથવા કાચ ખુલ્લા રહી ગયા છે." onclick="selectQuick(this)">
+              💡 Lights / Window Open
+            </button>
+            <button type="button" class="quick-btn" data-msg="ઈમરજન્સી / ટ્રાફિક અડચણ — કૃપા કરીને તરત આવો." onclick="selectQuick(this)">
+              🚨 Emergency Alert
+            </button>
+            <button type="button" class="quick-btn" data-msg="" onclick="selectQuick(this, true)">
+              ✍️ Custom Message
+            </button>
+          </div>
+
+          <div class="form-group" id="customMsgBox" style="display:none;">
+            <label>તમારો મેસેજ લખો</label>
+            <textarea id="customMsgInput" rows="2" placeholder="જેમ કે: ગેટની બહાર ગાડી નડતરરૂપ છે..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>તમારો મોબાઈલ નંબર (વૈકલ્પિક — માલિક તમને પરત સંપર્ક કરી શકે તે માટે)</label>
+            <input type="tel" id="scannerPhone" placeholder="10 અંકનો મોબાઈલ નંબર" />
+          </div>
+
+          <div class="row">
+            <button class="btn btn-success flex-1" onclick="sendOwnerAlert()">માલિકને એલર્ટ મોકલો</button>
+            <button class="btn btn-outline" onclick="openWhatsAppDemo()">WhatsApp ચેટ ખોલો</button>
+          </div>
+        </div>
+
+        <div id="inactivePrompt" class="hidden" style="margin-top: 12px;">
+          <p class="muted" style="margin-bottom: 10px;">આ QR સ્ટીકર હજુ એક્ટિવેટ થયેલું નથી. જો તમે આ સ્ટીકર ખરીદ્યું હોય તો નીચેના બટનથી એક્ટિવેટ કરો.</p>
+          <button class="btn btn-success" onclick="goActivateWithCurrentId()">આ QR એક્ટિવેટ કરો</button>
+        </div>
+
+        <div id="alertToast" class="toast"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ACTIVATE QR STICKER -->
+    <section id="sectionActivate" class="card hidden">
+      <h2>નવું QR સ્ટીકર એક્ટિવેટ કરો</h2>
+      <p class="muted">સ્ટીકર પર લખેલો યુનિક QR ID અને તમારી ગાડીની વિગતો ભરો.</p>
+
+      <form onsubmit="activateSticker(event)">
+        <div class="form-group">
+          <label>QR Sticker ID *</label>
+          <input type="text" id="actQrId" required placeholder="જેમ કે NEW101" />
+        </div>
+        <div class="form-group">
+          <label>માલિકનું નામ *</label>
+          <input type="text" id="actOwnerName" required placeholder="તમારું પૂરું નામ" />
+        </div>
+        <div class="form-group">
+          <label>ગાડીનો નંબર *</label>
+          <input type="text" id="actVehicleNo" required placeholder="જેમ કે GJ-13-AB-3010" />
+        </div>
+        <div class="form-group">
+          <label>મોબાઈલ નંબર (Alert મેળવવા માટે) *</label>
+          <input type="tel" id="actPhone" required placeholder="98XXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label>ઈમરજન્સી કોન્ટેક્ટ નંબર (વૈકલ્પિક)</label>
+          <input type="tel" id="actEmergencyPhone" placeholder="પરિવારનો નંબર" />
+        </div>
+
+        <div class="row">
+          <button type="submit" class="btn btn-success flex-1">QR સ્ટીકર એક્ટિવેટ કરો</button>
+        </div>
+      </form>
+
+      <div id="activateToast" class="toast"></div>
+    </section>
+
+    <!-- TAB 3: DEMO ALERT LOG -->
+    <section id="sectionLog" class="card hidden">
+      <h2>મોકલાયેલા એલર્ટ્સ (Demo Log)</h2>
+      <p class="muted">લાઈવ સિસ્ટમમાં આ ડેટા Server/Database અને WhatsApp API દ્વારા માલિકને જાય છે.</p>
+      <div id="logList" style="margin-top: 12px;"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "safeqr_vehicles_v1";
+    const LOG_KEY = "safeqr_logs_v1";
+
+    const defaultVehicles = {
+      "X9K2P8": {
+        active: true,
+        ownerName: "રાજેશ પટેલ",
+        vehicleNo: "GJ-01-KC-4521",
+        phone: "919825000000"
+      },
+      "NEW101": {
+        active: false,
+        ownerName: "",
+        vehicleNo: "",
+        phone: ""
+      }
+    };
+
+    function getVehicles() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultVehicles));
+        return { ...defaultVehicles };
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveVehicles(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getLogs() {
+      return JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+    }
+
+    function addLog(entry) {
+      const logs = getLogs();
+      logs.unshift(entry);
+      localStorage.setItem(LOG_KEY, JSON.stringify(logs.slice(0, 30)));
+    }
+
+    let currentQrId = "";
+    let selectedAlertText = "તમારી ગાડી ખોટા પાર્કિંગમાં (Wrong Parking) ઊભી છે.";
+    let isCustomMode = false;
+
+    function switchTab(tab) {
+      ["scan", "activate", "log"].forEach((t) => {
+        document.getElementById("section" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+        document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      });
+      if (tab === "log") renderLogs();
+    }
+
+    function setDemoScan(code) {
+      document.getElementById("scanQrInput").value = code;
+      lookupQr();
+    }
+
+    function lookupQr() {
+      const code = document.getElementById("scanQrInput").value.trim().toUpperCase();
+      const toast = document.getElementById("alertToast");
+      toast.className = "toast";
+      toast.textContent = "";
+
+      if (!code) return;
+
+      const vehicles = getVehicles();
+      const item = vehicles[code];
+      const box = document.getElementById("vehicleResult");
+      box.classList.remove("hidden");
+      currentQrId = code;
+
+      const badge = document.getElementById("qrStatusBadge");
+      const controls = document.getElementById("alertControls");
+      const inactivePrompt = document.getElementById("inactivePrompt");
+
+      if (!item) {
+        badge.textContent = "NOT FOUND";
+        badge.className = "status-pill status-inactive";
+        document.getElementById("resVehicleNo").textContent = "QR ID: " + code;
+        document.getElementById("resPrivacyNote").textContent = "આ QR ID સિસ્ટમમાં નોંધાયેલો નથી.";
+        controls.classList.add("hidden");
+        inactivePrompt.classList.add("hidden");
+        return;
+      }
+
+      if (!item.active) {
+        badge.textContent = "INACTIVE QR";
+        badge.className = "status-pill status-inactive";
+        document.getElementById("resVehicleNo").textContent = "QR ID: " + code;
+        document.getElementById("resPrivacyNote").textContent = "આ સ્ટીકર હજુ કોઈ ગાડી સાથે જોડાયેલું નથી.";
+        controls.classList.add("hidden");
+        inactivePrompt.classList.remove("hidden");
+      } else {
+        badge.textContent = "ACTIVE • VERIFIED";
+        badge.className = "status-pill";
+        document.getElementById("resVehicleNo").textContent = "ગાડી નંબર: " + item.vehicleNo + " (" + code + ")";
+        document.getElementById("resPrivacyNote").textContent = "માલિક (" + item.ownerName + ") નો મોબાઈલ નંબર ગોપનીય રાખવામાં આવ્યો છે.";
+        controls.classList.remove("hidden");
+        inactivePrompt.classList.add("hidden");
+      }
+    }
+
+    function selectQuick(btn, custom = false) {
+      document.querySelectorAll(".quick-btn").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      isCustomMode = custom;
+      document.getElementById("customMsgBox").style.display = custom ? "block" : "none";
+      if (!custom) {
+        selectedAlertText = btn.getAttribute("data-msg");
+      }
+    }
+
+    function sendOwnerAlert() {
+      const vehicles = getVehicles();
+      const item = vehicles[currentQrId];
+      if (!item || !item.active) return;
+
+      const msg = isCustomMode
+        ? document.getElementById("customMsgInput").value.trim()
+        : selectedAlertText;
+
+      const toast = document.getElementById("alertToast");
+      if (!msg) {
+        toast.className = "toast warn show";
+        toast.textContent = "કૃપા કરીને એલર્ટ મેસેજ પસંદ કરો અથવા લખો.";
+        return;
+      }
+
+      const callerPhone = document.getElementById("scannerPhone").value.trim();
+      const timeStr = new Date().toLocaleString("gu-IN");
+
+      addLog({
+        qrId: currentQrId,
+        vehicleNo: item.vehicleNo,
+        message: msg,
+        callerPhone: callerPhone || "Not Provided",
+        time: timeStr
+      });
+
+      toast.className = "toast ok show";
+      toast.innerHTML =
+        "<strong>એલર્ટ મોકલાઈ ગયું છે!</strong><br/>" +
+        "ગાડી: <strong>" + item.vehicleNo + "</strong><br/>" +
+        "મેસેજ: " + msg +
+        (callerPhone ? "<br/>રિટર્ન નંબર: " + callerPhone : "");
+    }
+
+    function openWhatsAppDemo() {
+      const vehicles = getVehicles();
+      const item = vehicles[currentQrId];
+      if (!item || !item.active) return;
+
+      const msg = isCustomMode
+        ? (document.getElementById("customMsgInput").value.trim() || "તમારી ગાડી માટે સંપર્ક છે.")
+        : selectedAlertText;
+
+      const text = encodeURIComponent(
+        "નમસ્તે, તમારી ગાડી (" + item.vehicleNo + ", QR: " + currentQrId + ") માટે એલર્ટ:\n" + msg
+      );
+      window.open("https://wa.me/" + item.phone + "?text=" + text, "_blank");
+    }
+
+    function goActivateWithCurrentId() {
+      switchTab("activate");
+      document.getElementById("actQrId").value = currentQrId;
+    }
+
+    function activateSticker(e) {
+      e.preventDefault();
+      const qrId = document.getElementById("actQrId").value.trim().toUpperCase();
+      const ownerName = document.getElementById("actOwnerName").value.trim();
+      const vehicleNo = document.getElementById("actVehicleNo").value.trim().toUpperCase();
+      let phone = document.getElementById("actPhone").value.trim().replace(/\D/g, "");
+
+      if (phone.length === 10) phone = "91" + phone;
+
+      const vehicles = getVehicles();
+      vehicles[qrId] = {
+        active: true,
+        ownerName,
+        vehicleNo,
+        phone
+      };
+      saveVehicles(vehicles);
+
+      const toast = document.getElementById("activateToast");
+      toast.className = "toast ok show";
+      toast.innerHTML =
+        "<strong>QR સ્ટીકર સફળતાપૂર્વક એક્ટિવેટ થયું!</strong><br/>" +
+        "ID: <strong>" + qrId + "</strong> | ગાડી: <strong>" + vehicleNo + "</strong>";
+
+      e.target.reset();
+    }
+
+    function renderLogs() {
+      const logs = getLogs();
+      const el = document.getElementById("logList");
+      if (!logs.length) {
+        el.innerHTML = "<p class='muted'>હજુ સુધી કોઈ એલર્ટ મોકલાયું નથી.</p>";
+        return;
+      }
+      el.innerHTML = logs
+        .map(
+          (l) =>
+            "<div class='log-item'><strong>" +
+            l.vehicleNo +
+            "</strong> (" +
+            l.qrId +
+            ") — " +
+            l.message +
+            "<br/><span class='muted'>સમય: " +
+            l.time +
+            " | સંપર્ક: " +
+            l.callerPhone +
+            "</span></div>"
+        )
+        .join("");
+    }
+
+    // URL માં ?qr=CODE હોય તો આપોઆપ લોડ કરો
+    (function initFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const qrParam = params.get("qr");
+      if (qrParam) {
+        document.getElementById("scanQrInput").value = qrParam.toUpperCase();
+        lookupQr();
+      }
+    })();
+  </script>
+</body>
+</html>
