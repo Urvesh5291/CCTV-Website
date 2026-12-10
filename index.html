@@ -1,143 +1,344 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="gu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HV Tech Solutions - CCTV Systems</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickPrint QR - સ્કેન કરો અને પ્રિન્ટ મેળવો</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary), #1e40af);
+      color: #fff;
+      padding: 22px 20px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .file-drop {
+      border: 2px dashed #93c5fd;
+      background: #eff6ff;
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .file-drop:hover {
+      background: #dbeafe;
+    }
+
+    .file-drop input {
+      display: none;
+    }
+
+    .file-info {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-option {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .radio-option.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary-dark);
+    }
+
+    .price-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .price-box span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .price-box strong {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      font-size: 0.9rem;
+      padding: 10px;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .token-card {
+      display: none;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .token-number {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #065f46;
+      letter-spacing: 1px;
+      margin: 4px 0;
+    }
+
+    .qr-section {
+      display: none;
+      text-align: center;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      margin-top: 14px;
+    }
+
+    .qr-section img {
+      margin: 10px auto;
+      border: 8px solid #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Header Section -->
-    <header class="site-header">
-        <div class="logo-container">
-            <img src="25828.jpg" alt="Logo" class="logo-img">
-            <h1>HV Tech Solutions</h1>
-        </div>
-        <nav class="nav-menu">
-            <a href="#home">Home</a>
-            <a href="#categories" onclick="resetToMainCategories()">Categories</a>
-            <a href="#cart">Cart (<span id="cartCount">0</span>)</a>
-            <a href="#" onclick="openLoginModal()">Login / Owner Hub</a>
-        </nav>
-    </header>
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <h1 id="shopTitle">QuickPrint QR Center</h1>
+    <p>ડોક્યુમેન્ટ પસંદ કરો અને કાઉન્ટર પર તરત પ્રિન્ટ મેળવો</p>
+  </div>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
-        <div class="hero-content">
-            <h2>Advanced Security & CCTV Solutions</h2>
-            <p>Explore complete professional camera ranges from 2MP to 16MP.</p>
-            <a href="#categories" class="btn-primary">Explore Categories</a>
-        </div>
-    </section>
-
-    <!-- Main Categories Section (4 Options) -->
-    <section id="categories" class="categories-section">
-        <h2>Our Camera Categories</h2>
-        <div class="category-grid">
-            <div class="category-card" onclick="selectMainCategory('hd')">
-                <img src="28257.jpg" alt="HD Camera">
-                <h3>HD Camera</h3>
-                <p>Analog Dome & Bullet Models (2MP - 16MP)</p>
-            </div>
-            <div class="category-card" onclick="selectMainCategory('ip')">
-                <img src="28258.jpg" alt="IP Camera">
-                <h3>IP Camera</h3>
-                <p>Network Dome & Bullet Models (2MP - 16MP)</p>
-            </div>
-            <div class="category-card" onclick="selectCategoryDirect('ptz')">
-                <img src="28257.jpg" alt="PTZ Camera">
-                <h3>PTZ Camera</h3>
-                <p>Pan-Tilt-Zoom High Performance Models</p>
-            </div>
-            <div class="category-card" onclick="selectCategoryDirect('wifi')">
-                <img src="28259.jpg" alt="WiFi Camera">
-                <h3>WiFi Camera</h3>
-                <p>Wireless Smart Security Models</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Sub-Models Section (Fakt 2 Sub-models for HD & IP) -->
-    <section id="subCategories" class="categories-section" style="display:none;">
-        <div class="section-header">
-            <h2 id="subCategoryMainTitle">Select Camera Type</h2>
-            <button class="btn-secondary" onclick="resetToMainCategories()">← Back</button>
-        </div>
-        <div class="category-grid">
-            <div class="category-card" onclick="selectSubModel('dome')">
-                <img src="28257.jpg" alt="Dome Models">
-                <h3>1. Analog & IP Dome Models</h3>
-                <p>2MP to 16MP Dome Cameras (Indoor/Outdoor)</p>
-            </div>
-            <div class="category-card" onclick="selectSubModel('bullet')">
-                <img src="28258.jpg" alt="Bullet Models">
-                <h3>2. Analog & IP Bullet Models</h3>
-                <p>2MP to 16MP Bullet Cameras (Weatherproof)</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Dynamic Products Display Section -->
-    <section id="productSection" class="catalog-section" style="display:none;">
-        <div class="section-header">
-            <h2 id="categoryTitle">Camera Models</h2>
-            <button class="btn-secondary" onclick="backToPreviousMenu()">← Back</button>
-        </div>
-        <div id="productGrid" class="product-grid"></div>
-    </section>
-
-    <!-- Cart Section -->
-    <section id="cart" class="cart-section">
-        <h2>Your Shopping Cart</h2>
-        <div id="cartItems">Your cart is empty.</div>
-        <div id="cartTotal" style="margin-top: 15px; font-weight: bold;"></div>
-        <button class="btn-primary" onclick="checkoutWhatsApp()" style="margin-top: 15px;">Send Order to WhatsApp</button>
-    </section>
-
-    <!-- Login Modal -->
-    <div id="loginModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeLoginModal()">&times;</span>
-            <h3>Owner / Customer Login</h3>
-            <input type="text" id="loginUser" placeholder="Username (owner)" style="width:100%; padding:10px; margin:10px 0;">
-            <input type="password" id="loginPass" placeholder="Password (admin123)" style="width:100%; padding:10px; margin:10px 0;">
-            <button class="btn-primary" onclick="handleLogin()">Login</button>
-        </div>
+  <!-- Main Print Form -->
+  <div class="card">
+    <div class="form-group">
+      <label>૧. તમારું ડોક્યુમેન્ટ પસંદ કરો (PDF / Photo)</label>
+      <label class="file-drop" for="docFile">
+        <div>📄 ફાઈલ પસંદ કરવા અહીં ટચ કરો</div>
+        <div style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">PDF, JPG, PNG સપોર્ટેડ</div>
+        <input type="file" id="docFile" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+        <div class="file-info" id="fileInfo">કોઈ ફાઈલ પસંદ કરી નથી</div>
+      </label>
     </div>
 
-    <!-- Owner Hub Modal -->
-    <div id="ownerHubModal" class="modal">
-        <div class="modal-content" style="max-width: 700px;">
-            <span class="close-btn" onclick="closeOwnerHub()">&times;</span>
-            <h2>Owner Hub - Dashboard</h2>
-            <div style="margin: 20px 0; text-align: left;">
-                <h3>Add New Camera Product</h3>
-                <input type="text" id="newTitle" placeholder="Camera Name" style="width:100%; padding:8px; margin:5px 0;">
-                <select id="newCategory" style="width:100%; padding:8px; margin:5px 0;">
-                    <option value="dome">Dome Model</option>
-                    <option value="bullet">Bullet Model</option>
-                    <option value="ptz">PTZ Camera</option>
-                    <option value="wifi">WiFi Camera</option>
-                </select>
-                <input type="text" id="newRes" placeholder="Resolution (e.g. 16MP)" style="width:100%; padding:8px; margin:5px 0;">
-                <input type="text" id="newPrice" placeholder="Price (e.g. $150.00)" style="width:100%; padding:8px; margin:5px 0;">
-                <button class="btn-primary" onclick="addNewProduct()" style="margin-top:10px;">Add Product</button>
-            </div>
-            <hr style="margin: 20px 0;">
-            <div style="text-align: left;">
-                <h3>Live Customer Orders</h3>
-                <div id="adminOrdersList" style="max-height: 200px; overflow-y: auto; margin-top: 10px;">No orders yet.</div>
-            </div>
-        </div>
+    <div class="form-group">
+      <label for="customerName">૨. તમારું નામ (ઓળખ માટે)</label>
+      <input type="text" id="customerName" placeholder="દા.ત. રાજેશભાઈ પટેલ" />
     </div>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <p>&copy; 2026 HV Tech Solutions. All Rights Reserved.</p>
-    </footer>
+    <div class="form-group">
+      <label>૩. પ્રિન્ટનો પ્રકાર (Print Type)</label>
+      <div class="radio-group" id="colorGroup">
+        <div class="radio-option active" data-value="Black & White" data-rate="2">⚫ Black & White (₹2/પેજ)</div>
+        <div class="radio-option" data-value="Color" data-rate="10">🌈 Color Print (₹10/પેજ)</div>
+      </div>
+    </div>
 
-    <script src="script.js"></script>
-</body>
-                    </html>
-                    
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="pages">પેજની સંખ્યા</label>
+        <input type="number" id="pages" value="1" min="1" max="500" />
+      </div>
+      <div class="form-group">
+        <label for="copies">કોપી (Copies)</label>
+        <input type="number" id="copies" value="1" min="1" max="100" />
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="paperSize">પેપર સાઈઝ</label>
+        <select id="paperSize">
+          <option value="A4 (સામાન્ય)">A4 (સામાન્ય)</option>
+          <option value="Legal">Legal</option>
+          <option value="Photo Paper (4x6)">Photo Paper (4x6)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="printSide">પ્રિન્ટ સાઈડ</label>
+        <select id="printSide">
+          <option value="Single Side (એક બાજુ)">Single Side (એક બાજુ)</option>
+          <option value="Double Side (બંને બાજુ)">Double Side (બંને બાજુ)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">ખાસ સૂચના (વૈકલ્પિક)</label>
+      <input type="text" id="notes" placeholder="દા.ત. માત્ર પેજ 1 થી 3 પ્રિન્ટ કરવા, લેમિનેશન કરવું..." />
+    </div>
+
+    <!-- Estimated Price -->
+    <div class="price-box">
+      <span>અંદાજિત ચાર્જ:</span>
+      <strong id="totalPrice">₹2</strong>
+    </div>
+
+    <!-- Action Button -->
+    <button class="btn btn-whatsapp" onclick="sendPrintOrder()">
+      📲 WhatsApp પર પ્રિન્ટ ઓર્ડર મોકલો
+    </button>
+    <p class="note">* બટન દબાવ્યા પછી WhatsApp ખુલશે—ત્યાં તમારી ફાઈલ Attach કરીને Send કરો.</p>
+
+    <!-- Token Display -->
+    <div class="token-card" id="tokenCard">
+      <div style="font-size: 0.85rem; color: #047857;">તમારો પ્રિન્ટ ટોકન નંબર</div>
+      <div class="token-number" id="tokenDisplay">#PRT-000</div>
+      <div style="font-size: 0.85rem; color: #065f46;">કાઉન્ટર પર આ ટોકન નંબર બતાવો</div>
+    </div>
+  </div>
+
+  <!-- Shop Owner QR Generator Helper -->
+  <div class="card">
+    <button class="btn btn-secondary" onclick="toggleQR()">
+      🏪 દુકાનદાર માટે: આ વેબસાઈટનો QR કોડ બનાવો
+    </button>
+    <div class="qr-section" id="qrSection">
+      <p style="font-size: 0.85rem; color: var(--muted);">આ QR કોડ પ્રિન્ટ કરીને દુકાનના કાઉન્ટર પર લગાવો:</p>
+      
